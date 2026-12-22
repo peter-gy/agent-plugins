@@ -18,8 +18,11 @@ export default {
           htmlLabels: false,
           nodeSpacing: 24,
           rankSpacing: 28,
-          useMaxWidth: true
+          useMaxWidth: true,
+          wrappingWidth: 200
         },
+        layout: 'dagre',
+        look: 'classic',
         securityLevel: 'strict',
         startOnLoad: false,
         theme: 'base',

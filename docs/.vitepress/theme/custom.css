@@ -117,6 +117,11 @@
   min-height: 30rem;
 }
 
+/* Keep the diagram clear of the toolbar. */
+.vp-doc .diagram-lifecycle .diagram-wrapper {
+  height: calc(100% - 56px);
+}
+
 .vp-doc .diagram-compact {
   max-width: 520px;
 }
@@ -146,5 +151,9 @@
 
   .vp-doc .diagram-lifecycle .mermaid-container {
     min-height: 24rem;
+  }
+
+  .vp-doc .diagram-lifecycle .diagram-wrapper {
+    height: 100%;
   }
 }
