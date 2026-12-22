@@ -1,4 +1,5 @@
 declare module '*.css'
+declare module 'vitepress-mermaid-renderer/css'
 
 declare module '*.vue' {
   import type { DefineComponent } from 'vue'

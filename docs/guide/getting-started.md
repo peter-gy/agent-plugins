@@ -9,7 +9,7 @@ Build a Python library with instructions for using it. Install the resulting whe
 
 ## Prerequisites
 
-- Python 3.10 through 3.14.
+- Python 3.10 through 3.15.
 - The [uv package manager](https://docs.astral.sh/uv/) for building and creating temporary environments. The commands download their declared dependencies.
 
 ## Create the project

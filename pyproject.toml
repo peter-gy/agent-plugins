@@ -1,6 +1,6 @@
 [project]
 name = "agent-plugins"
-version = "0.2.4"
+version = "0.2.5"
 description = "Ship Agent Plugins with Python packages and inspect their installed files"
 readme = "README.md"
 license = "Apache-2.0"
@@ -8,7 +8,7 @@ license-files = ["LICENSE"]
 authors = [
     { name = "Péter Ferenc Gyarmati", email = "dev.petergy@gmail.com" }
 ]
-requires-python = ">=3.10,<3.15"
+requires-python = ">=3.10,<3.16"
 dependencies = [
     "tomli>=1.0.3; python_version < '3.11'",
 ]
@@ -18,6 +18,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Typing :: Typed",
 ]
 
@@ -33,7 +34,7 @@ agent-plugins = "agent_plugins._cli:main"
 [build-system]
 requires = [
     "tomli>=1.0.3; python_version < '3.11'",
-    "uv_build==0.12.2",
+    "uv_build==0.14.0",
 ]
 build-backend = "agent_plugins.build.uv_build"
 backend-path = ["src"]
@@ -46,14 +47,14 @@ exclude-newer = "3 days"
 
 [dependency-groups]
 dev = [
-    "editables>=0.5",
-    "hatchling>=1.31.0",
-    "pyrefly>=1.2.0",
-    "pytest>=9.1.1",
-    "ruff>=0.16.1",
-    "tomli>=2.3.1",
-    "ty>=0.0.69",
-    "uv-build>=0.12.2",
+    "editables>=0.6",
+    "hatchling>=1.33.0",
+    "pyrefly>=1.5.3",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+    "tomli>=2.5.0",
+    "ty>=1.5.0",
+    "uv-build>=0.14.0",
 ]
 
 [tool.pytest.ini_options]
