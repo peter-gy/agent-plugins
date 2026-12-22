@@ -50,7 +50,8 @@ def _markdown(
     skills: tuple[Skill, ...],
 ) -> str:
     manifest = plugin.manifest
-    distribution_name = distribution.metadata["Name"] or manifest.name
+    metadata = distribution.metadata
+    distribution_name = (metadata.get_all("Name") or [manifest.name])[0]
     lines = [
         f"# Agent Plugin: {_code(manifest.name)}",
         "",
@@ -58,8 +59,7 @@ def _markdown(
         f"Python interpreter: {_code(sys.executable)}",
         f"Installed root: {_code(str(plugin.path))}",
     ]
-    summary = distribution.metadata["Summary"]
-    if summary:
+    if "Summary" in metadata and (summary := metadata["Summary"]):
         lines.append(f"Distribution summary: {_one_line(summary)}")
     if manifest.version:
         lines.append(f"Plugin version: {_code(manifest.version)}")
@@ -73,7 +73,7 @@ def _markdown(
         lines.append(f"Homepage: {_one_line(manifest.homepage)}")
     if manifest.repository:
         lines.append(f"Repository: {_one_line(manifest.repository)}")
-    for project_url in distribution.metadata.get_all("Project-URL") or ():
+    for project_url in metadata.get_all("Project-URL") or ():
         label, separator, url = project_url.partition(",")
         if (
             separator

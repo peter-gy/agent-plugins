@@ -19,7 +19,7 @@ print(ap.read("agent-plugins"))
 print(ap.read("agent-plugins", skill="package-agent-plugin"))
 ```
 
-The distribution supports Python 3.10 through 3.14 and ships a `py.typed` marker.
+The distribution supports Python 3.10 through 3.15 and ships a `py.typed` marker.
 
 | Task | Entry point |
 | --- | --- |

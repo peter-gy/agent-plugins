@@ -40,7 +40,11 @@ def installed() -> dict[str, Plugin]:
     plugins: dict[str, Plugin] = {}
     seen: set[str] = set()
     for distribution in metadata.distributions():
-        name = distribution.metadata["Name"]
+        # Python 3.15 raises for missing metadata files and fields.
+        try:
+            name = distribution.metadata["Name"]
+        except (FileNotFoundError, KeyError):
+            name = None
         if name is not None:
             normalized = re.sub(r"[-_.]+", "-", name).lower()
             if normalized in seen:

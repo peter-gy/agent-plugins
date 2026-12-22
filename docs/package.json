@@ -2,7 +2,7 @@
   "name": "agent-plugins-docs",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.10.0",
+  "packageManager": "pnpm@11.29.1",
   "engines": {
     "node": ">=24"
   },
@@ -15,14 +15,14 @@
     "verify": "node scripts/verify-build.mjs"
   },
   "devDependencies": {
-    "@types/node": "24.13.3",
-    "mermaid": "11.17.2",
-    "portless": "0.15.6",
-    "typescript": "5.9.2",
-    "vitepress": "2.0.0-alpha.19",
-    "vitepress-mermaid-renderer": "1.2.0",
-    "vitepress-plugin-llms": "1.13.5",
-    "vue": "3.5.42"
+    "@types/node": "24.19.5",
+    "mermaid": "12.4.1",
+    "portless": "0.19.0",
+    "typescript": "7.1.2",
+    "vitepress": "2.0.0-alpha.21",
+    "vitepress-mermaid-renderer": "1.2.3",
+    "vitepress-plugin-llms": "1.15.0",
+    "vue": "3.5.48"
   },
   "portless": {
     "name": "docs.agent-plugins",

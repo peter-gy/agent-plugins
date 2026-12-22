@@ -192,7 +192,7 @@ def _project(tmp_path: Path, backend: str) -> tuple[Path, Path]:
     (package / "__init__.py").write_text("VALUE = 1\n", encoding="utf-8")
 
     backend_requirement = (
-        "uv_build==0.12.2" if backend == "uv_build" else "hatchling==1.31.0"
+        "uv_build==0.14.0" if backend == "uv_build" else "hatchling==1.33.0"
     )
     (project / "pyproject.toml").write_text(
         f"""\

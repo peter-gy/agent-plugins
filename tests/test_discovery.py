@@ -50,6 +50,24 @@ def test_unmarked_distribution_shadows_later_plugin(
     assert ap.installed() == {}
 
 
+@pytest.mark.parametrize("metadata", [None, "Metadata-Version: 2.4\n"])
+def test_installed_handles_distribution_without_name(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, metadata: str | None
+) -> None:
+    _distribution(tmp_path)
+    dist_info = tmp_path / "unnamed-1.0.0.dist-info"
+    dist_info.mkdir()
+    if metadata is not None:
+        (dist_info / "METADATA").write_text(metadata, encoding="utf-8")
+    monkeypatch.setattr(sys, "path", [str(tmp_path)])
+
+    assert list(ap.installed()) == ["demo-provider"]
+
+    (dist_info / "agent_plugins.json").write_text("{}", encoding="utf-8")
+    with pytest.raises(ap.AgentPluginError, match="has no project name"):
+        ap.installed()
+
+
 def test_installed_reports_invalid_marker_in_active_distribution(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

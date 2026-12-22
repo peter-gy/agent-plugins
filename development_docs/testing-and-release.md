@@ -62,7 +62,7 @@ The distribution verifier:
 | Pure stdio launch resolution and subprocess inputs | `tests/test_mcp_resolution.py` |
 | Documented quickstart builds and installs library code with its skill | `tests/test_docs.py` |
 
-CI runs pytest on Linux for Python 3.10 through 3.14 and on Windows and macOS for Python 3.12. The quality job runs formatting, lint, both type checkers, actionlint, ShellCheck, and distribution verification, then uploads the verified wheel and source distribution as the `dist` artifact.
+CI runs pytest on Linux for Python 3.10 through 3.15 and on Windows and macOS for Python 3.12. The quality job runs formatting, lint, both type checkers, actionlint, ShellCheck, and distribution verification, then uploads the verified wheel and source distribution as the `dist` artifact.
 
 `ci.yml` also exposes a [reusable workflow](https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations), allowing publishing to run the same checks on the tagged source. The publish job downloads the artifact from that run after every Python matrix job and the quality job succeed.
 
